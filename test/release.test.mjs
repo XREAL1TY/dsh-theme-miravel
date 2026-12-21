@@ -21,6 +21,27 @@ test('package metadata is ready for public distribution', () => {
   assert.equal(pkg.scripts.prepack, 'node scripts/build.mjs')
 })
 
+test('GitHub Plugin Manager installation is documented and needs no install-time build', () => {
+  for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'locale/*.json']) {
+    assert.ok(pkg.files.includes(file), `${file} must remain in the installable package`)
+  }
+  assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
+  assert.equal(pkg.dsh.client.platform, 'web')
+  assert.equal(pkg.dependencies, undefined, 'DSH supplies the runtime; a Git install must not pull runtime dependencies')
+  for (const script of ['prepare', 'install', 'preinstall', 'postinstall']) {
+    assert.equal(pkg.scripts[script], undefined, `${script} would run on a Git install and is not needed`)
+  }
+  assert.ok(existsSync(resolve(root, 'client.js')))
+  assert.ok(statSync(resolve(root, 'client.js')).size > 100_000, 'the built browser artifact is committed')
+  const readme = read('README.md')
+  assert.match(readme, /## Install from GitHub/)
+  assert.match(readme, /\*\*Plugins → Add plugin\*\*/)
+  assert.match(readme, /https:\/\/github\.com\/<owner>\/dsh-theme-miravel/)
+  assert.match(readme, /already installed/)
+  assert.doesNotMatch(readme, /add the package directory/)
+  assert.doesNotMatch(readme, /git clone <repository-url>/)
+})
+
 test('the MIT grant is complete and third-party scope is explicit', () => {
   const license = read('LICENSE')
   assert.match(license, /^MIT License\n/)
