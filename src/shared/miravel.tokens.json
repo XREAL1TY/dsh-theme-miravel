@@ -1,0 +1,1349 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$metadata": {
+    "system": "Miravel",
+    "chineseName": "镜岚",
+    "tagline": "Across Reality and Reverie — Ethereal Liquid Glass",
+    "version": "1.5.0",
+    "defaultSeries": "prism",
+    "alternateSeries": "lattice",
+    "presentationSeries": "lumen",
+    "scientificSeries": "folio",
+    "flavors": [
+      "aether",
+      "volt"
+    ],
+    "modes": [
+      "dark",
+      "light"
+    ],
+    "colorSpace": "oklch",
+    "uiColorProportion": "90% neutral / 8% semantic status / 2% single primary accent",
+    "description": "Single Source of Truth for XR · Miravel Design System v1.5 (Ethereal Liquid Glass + WebKit Retina Single-Boundary Rule + Layer 0-2 Material Separation + macOS Tauri v2 tao Calibration + Low-Density Typography & 15 GradientDeck Precision Craft Upgrades)"
+  },
+  "color": {
+    "brandCore": {
+      "opalWhite": {
+        "$type": "color",
+        "$value": {
+          "space": "oklch",
+          "l": 0.9725,
+          "c": 0.0114,
+          "h": 308.33
+        }
+      },
+      "mistLavender": {
+        "$type": "color",
+        "$value": {
+          "space": "oklch",
+          "l": 0.8862,
+          "c": 0.0381,
+          "h": 302.44
+        }
+      },
+      "astralPurple": {
+        "$type": "color",
+        "$value": {
+          "space": "oklch",
+          "l": 0.7437,
+          "c": 0.0746,
+          "h": 291.53
+        }
+      },
+      "amethyst": {
+        "$type": "color",
+        "$value": {
+          "space": "oklch",
+          "l": 0.5855,
+          "c": 0.1057,
+          "h": 287.91
+        }
+      },
+      "moonBlue": {
+        "$type": "color",
+        "$value": {
+          "space": "oklch",
+          "l": 0.6298,
+          "c": 0.0686,
+          "h": 244.2
+        }
+      },
+      "moonlightCyan": {
+        "$type": "color",
+        "$value": {
+          "space": "oklch",
+          "l": 0.8431,
+          "c": 0.0603,
+          "h": 200.03
+        }
+      }
+    },
+    "neutral": {
+      "light": {
+        "pureWhite": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.998,
+            "c": 0.002,
+            "h": 310
+          }
+        },
+        "canvas": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.974,
+            "c": 0.011,
+            "h": 297.6
+          }
+        },
+        "recessedWell": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.962,
+            "c": 0.014,
+            "h": 294
+          }
+        },
+        "surface1": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.998,
+            "c": 0.002,
+            "h": 310
+          }
+        },
+        "surface2": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.955,
+            "c": 0.015,
+            "h": 286.1
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.891,
+            "c": 0.022,
+            "h": 288.8
+          }
+        },
+        "borderStrong": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.72,
+            "c": 0.028,
+            "h": 274
+          }
+        },
+        "inkMuted": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.47,
+            "c": 0.032,
+            "h": 268
+          }
+        },
+        "inkSecondary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.35,
+            "c": 0.036,
+            "h": 268
+          }
+        },
+        "inkPrimary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.195,
+            "c": 0.036,
+            "h": 268
+          }
+        }
+      },
+      "dark": {
+        "canvas": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.155,
+            "c": 0.028,
+            "h": 268
+          }
+        },
+        "recessedWell": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.175,
+            "c": 0.03,
+            "h": 268
+          }
+        },
+        "surface1": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.205,
+            "c": 0.034,
+            "h": 268
+          }
+        },
+        "surface2": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.255,
+            "c": 0.04,
+            "h": 268
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.355,
+            "c": 0.044,
+            "h": 268
+          }
+        },
+        "borderStrong": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.452,
+            "c": 0.046,
+            "h": 268
+          }
+        },
+        "inkMuted": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.68,
+            "c": 0.036,
+            "h": 266
+          }
+        },
+        "inkSecondary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.82,
+            "c": 0.024,
+            "h": 268
+          }
+        },
+        "inkPrimary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.946,
+            "c": 0.013,
+            "h": 268
+          }
+        }
+      }
+    },
+    "semantic": {
+      "light": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.457,
+            "c": 0.136,
+            "h": 290.6
+          }
+        },
+        "primaryTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.948,
+            "c": 0.026,
+            "h": 292
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.52,
+            "c": 0.07,
+            "h": 208.3
+          }
+        },
+        "secondaryTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.952,
+            "c": 0.02,
+            "h": 204
+          }
+        },
+        "focusRing": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.496,
+            "c": 0.086,
+            "h": 250.4
+          }
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.46,
+            "c": 0.088,
+            "h": 184
+          }
+        },
+        "successTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.952,
+            "c": 0.024,
+            "h": 184
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.505,
+            "c": 0.115,
+            "h": 72
+          }
+        },
+        "warningTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.956,
+            "c": 0.024,
+            "h": 78
+          }
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.485,
+            "c": 0.145,
+            "h": 16
+          }
+        },
+        "dangerTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.95,
+            "c": 0.024,
+            "h": 16
+          }
+        }
+      },
+      "dark": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.811,
+            "c": 0.1,
+            "h": 293.7
+          }
+        },
+        "primaryTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.258,
+            "c": 0.056,
+            "h": 292
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.819,
+            "c": 0.071,
+            "h": 202.6
+          }
+        },
+        "secondaryTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.262,
+            "c": 0.036,
+            "h": 208
+          }
+        },
+        "focusRing": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.857,
+            "c": 0.062,
+            "h": 199.9
+          }
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.795,
+            "c": 0.115,
+            "h": 178
+          }
+        },
+        "successTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.265,
+            "c": 0.046,
+            "h": 180
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.83,
+            "c": 0.112,
+            "h": 82
+          }
+        },
+        "warningTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.275,
+            "c": 0.046,
+            "h": 80
+          }
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.735,
+            "c": 0.138,
+            "h": 18
+          }
+        },
+        "dangerTint": {
+          "$type": "color",
+          "$value": {
+            "space": "oklch",
+            "l": 0.265,
+            "c": 0.056,
+            "h": 16
+          }
+        }
+      }
+    },
+    "flavor": {
+      "aether": {
+        "light": {
+          "accentFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.457,
+              "c": 0.136,
+              "h": 290.6
+            }
+          },
+          "accentOnFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.998,
+              "c": 0.002,
+              "h": 310
+            }
+          },
+          "accentText": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.457,
+              "c": 0.136,
+              "h": 290.6
+            }
+          },
+          "accentTint": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.948,
+              "c": 0.026,
+              "h": 292
+            }
+          },
+          "signalFocus": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.52,
+              "c": 0.07,
+              "h": 208.3
+            }
+          },
+          "companion": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.505,
+              "c": 0.115,
+              "h": 72
+            }
+          }
+        },
+        "dark": {
+          "accentFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.811,
+              "c": 0.1,
+              "h": 293.7
+            }
+          },
+          "accentOnFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.155,
+              "c": 0.028,
+              "h": 268
+            }
+          },
+          "accentText": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.811,
+              "c": 0.1,
+              "h": 293.7
+            }
+          },
+          "accentTint": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.258,
+              "c": 0.056,
+              "h": 292
+            }
+          },
+          "signalFocus": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.819,
+              "c": 0.071,
+              "h": 202.6
+            }
+          },
+          "companion": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.83,
+              "c": 0.112,
+              "h": 82
+            }
+          }
+        }
+      },
+      "volt": {
+        "light": {
+          "accentFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.9,
+              "c": 0.195,
+              "h": 108
+            }
+          },
+          "accentOnFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.195,
+              "c": 0.036,
+              "h": 268
+            }
+          },
+          "accentText": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.44,
+              "c": 0.112,
+              "h": 125
+            }
+          },
+          "accentTint": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.962,
+              "c": 0.045,
+              "h": 110
+            }
+          },
+          "signalFocus": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.455,
+              "c": 0.095,
+              "h": 212
+            }
+          },
+          "companion": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.457,
+              "c": 0.136,
+              "h": 290.6
+            }
+          }
+        },
+        "dark": {
+          "accentFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.91,
+              "c": 0.195,
+              "h": 108
+            }
+          },
+          "accentOnFill": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.155,
+              "c": 0.028,
+              "h": 268
+            }
+          },
+          "accentText": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.91,
+              "c": 0.195,
+              "h": 108
+            }
+          },
+          "accentTint": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.285,
+              "c": 0.058,
+              "h": 108
+            }
+          },
+          "signalFocus": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.84,
+              "c": 0.142,
+              "h": 198
+            }
+          },
+          "companion": {
+            "$type": "color",
+            "$value": {
+              "space": "oklch",
+              "l": 0.811,
+              "c": 0.1,
+              "h": 293.7
+            }
+          }
+        }
+      }
+    },
+    "gradients": {
+      "iridescentThreshold": [
+        {
+          "pos": 0,
+          "l": 0.9804,
+          "c": 0.0098,
+          "h": 305.41
+        },
+        {
+          "pos": 0.25,
+          "l": 0.9058,
+          "c": 0.0337,
+          "h": 302.73
+        },
+        {
+          "pos": 0.5,
+          "l": 0.841,
+          "c": 0.046,
+          "h": 281.25
+        },
+        {
+          "pos": 0.75,
+          "l": 0.8241,
+          "c": 0.0536,
+          "h": 214.42
+        },
+        {
+          "pos": 1,
+          "l": 0.9543,
+          "c": 0.0217,
+          "h": 182.55
+        }
+      ],
+      "rheasilviaDawn": [
+        {
+          "pos": 0,
+          "l": 0.98,
+          "c": 0.01,
+          "h": 300
+        },
+        {
+          "pos": 0.28,
+          "l": 0.955,
+          "c": 0.024,
+          "h": 290
+        },
+        {
+          "pos": 0.56,
+          "l": 0.948,
+          "c": 0.025,
+          "h": 250
+        },
+        {
+          "pos": 0.8,
+          "l": 0.952,
+          "c": 0.026,
+          "h": 212
+        },
+        {
+          "pos": 1,
+          "l": 0.962,
+          "c": 0.025,
+          "h": 188
+        }
+      ],
+      "confluencePrism": [
+        {
+          "pos": 0,
+          "l": 0.88,
+          "c": 0.062,
+          "h": 298
+        },
+        {
+          "pos": 0.3,
+          "l": 0.878,
+          "c": 0.056,
+          "h": 258
+        },
+        {
+          "pos": 0.62,
+          "l": 0.902,
+          "c": 0.055,
+          "h": 200
+        },
+        {
+          "pos": 0.84,
+          "l": 0.916,
+          "c": 0.048,
+          "h": 178
+        },
+        {
+          "pos": 1,
+          "l": 0.924,
+          "c": 0.042,
+          "h": 82
+        }
+      ],
+      "prismBorderLight": [
+        {
+          "pos": 0,
+          "l": 0.54,
+          "c": 0.135,
+          "h": 295
+        },
+        {
+          "pos": 0.36,
+          "l": 0.56,
+          "c": 0.115,
+          "h": 245
+        },
+        {
+          "pos": 0.72,
+          "l": 0.58,
+          "c": 0.095,
+          "h": 196
+        },
+        {
+          "pos": 1,
+          "l": 0.64,
+          "c": 0.105,
+          "h": 78
+        }
+      ],
+      "prismBorderDark": [
+        {
+          "pos": 0,
+          "l": 0.78,
+          "c": 0.11,
+          "h": 294
+        },
+        {
+          "pos": 0.36,
+          "l": 0.78,
+          "c": 0.095,
+          "h": 245
+        },
+        {
+          "pos": 0.72,
+          "l": 0.82,
+          "c": 0.085,
+          "h": 200
+        },
+        {
+          "pos": 1,
+          "l": 0.85,
+          "c": 0.095,
+          "h": 84
+        }
+      ],
+      "abyssalVeil": [
+        {
+          "pos": 0,
+          "l": 0.155,
+          "c": 0.028,
+          "h": 268
+        },
+        {
+          "pos": 0.3,
+          "l": 0.215,
+          "c": 0.068,
+          "h": 294
+        },
+        {
+          "pos": 0.58,
+          "l": 0.245,
+          "c": 0.062,
+          "h": 258
+        },
+        {
+          "pos": 0.82,
+          "l": 0.27,
+          "c": 0.054,
+          "h": 222
+        },
+        {
+          "pos": 1,
+          "l": 0.288,
+          "c": 0.048,
+          "h": 194
+        }
+      ],
+      "astralFilament": [
+        {
+          "pos": 0,
+          "l": 0.615,
+          "c": 0.195,
+          "h": 292
+        },
+        {
+          "pos": 0.28,
+          "l": 0.63,
+          "c": 0.17,
+          "h": 265
+        },
+        {
+          "pos": 0.56,
+          "l": 0.68,
+          "c": 0.135,
+          "h": 234
+        },
+        {
+          "pos": 0.82,
+          "l": 0.74,
+          "c": 0.122,
+          "h": 204
+        },
+        {
+          "pos": 1,
+          "l": 0.76,
+          "c": 0.128,
+          "h": 176
+        }
+      ],
+      "voltArc": [
+        {
+          "pos": 0,
+          "l": 0.91,
+          "c": 0.19,
+          "h": 108
+        },
+        {
+          "pos": 0.28,
+          "l": 0.855,
+          "c": 0.155,
+          "h": 148
+        },
+        {
+          "pos": 0.56,
+          "l": 0.82,
+          "c": 0.135,
+          "h": 196
+        },
+        {
+          "pos": 0.8,
+          "l": 0.745,
+          "c": 0.145,
+          "h": 256
+        },
+        {
+          "pos": 1,
+          "l": 0.715,
+          "c": 0.165,
+          "h": 292
+        }
+      ]
+    },
+    "folio": {
+      "highlight": {
+        "focus1": {
+          "l": 0.37,
+          "c": 0.095,
+          "h": 245
+        },
+        "focus2": {
+          "l": 0.5,
+          "c": 0.145,
+          "h": 298
+        },
+        "threshold": {
+          "l": 0.505,
+          "c": 0.115,
+          "h": 72
+        },
+        "context1": {
+          "l": 0.715,
+          "c": 0.028,
+          "h": 265
+        },
+        "context2": {
+          "l": 0.82,
+          "c": 0.024,
+          "h": 265
+        },
+        "context3": {
+          "l": 0.91,
+          "c": 0.015,
+          "h": 265
+        }
+      },
+      "qualitative6": [
+        {
+          "name": "deepIndigo",
+          "l": 0.37,
+          "c": 0.095,
+          "h": 245
+        },
+        {
+          "name": "amethyst",
+          "l": 0.5,
+          "c": 0.145,
+          "h": 298
+        },
+        {
+          "name": "iceTeal",
+          "l": 0.66,
+          "c": 0.11,
+          "h": 198
+        },
+        {
+          "name": "solarOchre",
+          "l": 0.74,
+          "c": 0.135,
+          "h": 76
+        },
+        {
+          "name": "crimsonClay",
+          "l": 0.52,
+          "c": 0.155,
+          "h": 18
+        },
+        {
+          "name": "mistSlate",
+          "l": 0.82,
+          "c": 0.024,
+          "h": 265
+        }
+      ],
+      "aetherCool": [
+        {
+          "pos": 0,
+          "l": 0.97,
+          "c": 0.008,
+          "h": 194
+        },
+        {
+          "pos": 0.2,
+          "l": 0.85,
+          "c": 0.048,
+          "h": 200
+        },
+        {
+          "pos": 0.4,
+          "l": 0.71,
+          "c": 0.095,
+          "h": 214
+        },
+        {
+          "pos": 0.6,
+          "l": 0.55,
+          "c": 0.118,
+          "h": 242
+        },
+        {
+          "pos": 0.8,
+          "l": 0.39,
+          "c": 0.128,
+          "h": 272
+        },
+        {
+          "pos": 1,
+          "l": 0.22,
+          "c": 0.095,
+          "h": 288
+        }
+      ],
+      "dreamingMist": [
+        {
+          "pos": 0,
+          "l": 0.2,
+          "c": 0.048,
+          "h": 274
+        },
+        {
+          "pos": 0.2,
+          "l": 0.355,
+          "c": 0.1,
+          "h": 284
+        },
+        {
+          "pos": 0.4,
+          "l": 0.51,
+          "c": 0.105,
+          "h": 294
+        },
+        {
+          "pos": 0.6,
+          "l": 0.665,
+          "c": 0.072,
+          "h": 310
+        },
+        {
+          "pos": 0.8,
+          "l": 0.82,
+          "c": 0.062,
+          "h": 66
+        },
+        {
+          "pos": 1,
+          "l": 0.97,
+          "c": 0.01,
+          "h": 74
+        }
+      ],
+      "diverging": [
+        {
+          "pos": 0,
+          "l": 0.38,
+          "c": 0.092,
+          "h": 240
+        },
+        {
+          "pos": 0.17,
+          "l": 0.58,
+          "c": 0.092,
+          "h": 224
+        },
+        {
+          "pos": 0.34,
+          "l": 0.78,
+          "c": 0.056,
+          "h": 212
+        },
+        {
+          "pos": 0.5,
+          "l": 0.97,
+          "c": 0.004,
+          "h": 268
+        },
+        {
+          "pos": 0.66,
+          "l": 0.78,
+          "c": 0.064,
+          "h": 62
+        },
+        {
+          "pos": 0.83,
+          "l": 0.58,
+          "c": 0.118,
+          "h": 36
+        },
+        {
+          "pos": 1,
+          "l": 0.38,
+          "c": 0.128,
+          "h": 16
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "prism": {
+      "radiusWindowPx": 24,
+      "radiusIslandPx": 22,
+      "radiusCardPx": 16,
+      "radiusInnerBlockPx": 14,
+      "radiusControlPx": 11,
+      "radiusCapsulePx": 9999,
+      "radiusBadgePx": 9999,
+      "chamferPx": 0,
+      "glassBlurPx": 28,
+      "glassClearBlurPx": 22,
+      "glassSaturatePct": 185,
+      "glassLightBrightness": 1.04,
+      "ambientBlobBlurPx": 78,
+      "glassRegularAlphaLight": 0.62,
+      "glassRegularAlphaDark": 0.52,
+      "glassClearAlphaLight": 0.38,
+      "glassClearAlphaDark": 0.28,
+      "gpuiFallbackAlphaLight": 0.88,
+      "gpuiFallbackAlphaDark": 0.84
+    },
+    "lattice": {
+      "radiusWindowPx": 0,
+      "radiusIslandPx": 0,
+      "radiusCardPx": 0,
+      "radiusInnerBlockPx": 0,
+      "radiusControlPx": 0,
+      "radiusCapsulePx": 0,
+      "radiusBadgePx": 2,
+      "chamferPx": 8,
+      "glassBlurPx": 0,
+      "glassClearBlurPx": 0,
+      "glassSaturatePct": 100,
+      "glassLightBrightness": 1,
+      "ambientBlobBlurPx": 0,
+      "glassRegularAlphaLight": 1,
+      "glassRegularAlphaDark": 1,
+      "glassClearAlphaLight": 1,
+      "glassClearAlphaDark": 1,
+      "gpuiFallbackAlphaLight": 1,
+      "gpuiFallbackAlphaDark": 1
+    }
+  },
+  "optical": {
+    "light": {
+      "specularRim": "rgba(255, 255, 255, 0.92)",
+      "specularRimBottom": "rgba(157, 216, 219, 0.38)",
+      "subsurfaceGlow": "inset 0 20px 40px rgba(255, 255, 255, 0.42)",
+      "glassSubsurface": "rgba(255, 255, 255, 0.42)",
+      "iconCrystalRing": "inset 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(79, 70, 229, 0.10)",
+      "cardShadow": "none",
+      "floatShadow": "0 12px 24px -10px rgba(79, 70, 229, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.05), inset 0 0 0 1px rgba(15, 23, 42, 0.06)",
+      "chromeShadow": "0 12px 32px -10px rgba(79, 70, 229, 0.10), 0 2px 6px -1px rgba(15, 23, 42, 0.04), inset 0 0 0 1px rgba(255, 255, 255, 0.68)",
+      "hairlineLift": "rgba(0, 0, 0, 0.06) 0 0 0 0.5px, rgba(0, 0, 0, 0.10) 0 1px 1px -1px, rgba(0, 0, 0, 0.05) 0 1px 2px 0",
+      "ctaBevelBottom": "rgba(14, 20, 37, 0.24)",
+      "ghostBorder": "rgba(89, 69, 156, 0.28)",
+      "ghostBorderHover": "rgba(89, 69, 156, 0.62)",
+      "bloomSoft": "0 8px 28px rgba(121, 113, 183, 0.18)",
+      "orbitalOpacity": 0.18
+    },
+    "dark": {
+      "specularRim": "rgba(226, 218, 255, 0.32)",
+      "specularRimBottom": "rgba(139, 210, 216, 0.18)",
+      "subsurfaceGlow": "inset 0 24px 48px rgba(196, 181, 252, 0.06)",
+      "glassSubsurface": "rgba(255, 255, 255, 0.045)",
+      "iconCrystalRing": "inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 4px 12px rgba(2, 5, 16, 0.32)",
+      "cardShadow": "none",
+      "floatShadow": "0 18px 44px -10px rgba(2, 5, 16, 0.54), 0 2px 8px -1px rgba(2, 5, 16, 0.28), inset 0 0 0 1px rgba(226, 218, 255, 0.12)",
+      "chromeShadow": "0 18px 44px -10px rgba(2, 5, 16, 0.54), 0 2px 8px -1px rgba(2, 5, 16, 0.28), inset 0 0 0 1px rgba(226, 218, 255, 0.22)",
+      "hairlineLift": "inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.35)",
+      "ctaBevelBottom": "rgba(7, 12, 24, 0.32)",
+      "ghostBorder": "rgba(186, 215, 247, 0.16)",
+      "ghostBorderHover": "rgba(233, 237, 246, 0.78)",
+      "bloomSoft": "0 8px 32px rgba(139, 102, 238, 0.22), 0 0 56px rgba(139, 210, 216, 0.10)",
+      "orbitalOpacity": 0.2
+    },
+    "darkBentoShimmer": "inset 0 1px 0 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.04)",
+    "latticeMachinedEdge": "inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 0 rgba(255, 255, 255, 0.16)",
+    "voltLedTopGlint": "inset 0 2.5px 0 -2px rgba(255, 255, 255, 0.62)",
+    "whiteHaloGhost": "rgba(0, 0, 0, 0.85) 0 1px 0 0, rgba(255, 255, 255, 0.24) 0 0 14px 0",
+    "blueprintGridOpacity": 0.06,
+    "blueprintCellPx": 32,
+    "orbitalStrokePx": 0.65,
+    "iconStrokePx": 1.25
+  },
+  "motion": {
+    "prism": {
+      "durationFastMs": 220,
+      "durationBaseMs": 340,
+      "durationSlowMs": 520,
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "lattice": {
+      "durationFastMs": 110,
+      "durationBaseMs": 150,
+      "durationSlowMs": 220,
+      "ease": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
+  },
+  "macosWindow": {
+    "trafficLightX": 16,
+    "trafficLightY": 20,
+    "trafficLightSpacerPx": 23,
+    "layoutTopPaddingPx": 12,
+    "sidebarTopOffsetPt": 35,
+    "dragStripHeightPx": 12,
+    "trayFocusDebounceMs": 220,
+    "menubarSafeMarginPx": 10
+  },
+  "typography": {
+    "displayPrism": [
+      "Space Grotesk",
+      "Inter",
+      "Noto Sans SC",
+      "sans-serif"
+    ],
+    "displayLattice": [
+      "Chakra Petch",
+      "Noto Sans SC",
+      "sans-serif"
+    ],
+    "editorial": [
+      "Cormorant Garamond",
+      "Cinzel",
+      "Instrument Serif",
+      "Noto Serif SC",
+      "Georgia",
+      "serif"
+    ],
+    "body": [
+      "-apple-system",
+      "SF Pro Text",
+      "Inter",
+      "PingFang SC",
+      "IBM Plex Sans",
+      "Noto Sans SC",
+      "sans-serif"
+    ],
+    "mono": [
+      "JetBrains Mono",
+      "IBM Plex Mono",
+      "monospace"
+    ],
+    "folio": [
+      "Arial",
+      "Helvetica",
+      "DejaVu Sans",
+      "sans-serif"
+    ],
+    "lineHeight": {
+      "display": 1.12,
+      "body": 1.52,
+      "mono": 1.45
+    },
+    "weight": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "ceiling": 590
+    },
+    "openType": {
+      "ui": "\"cv01\" 1, \"ss03\" 1, \"zero\" 1, \"cv11\" 1",
+      "clinicalMono": "\"calt\" 0, \"liga\" 0, \"zero\" 1, \"tnum\" 1"
+    },
+    "editorialRules": {
+      "maxPerPage": 2,
+      "minSizePx": 40
+    },
+    "tracking": {
+      "editorial": "0.02em",
+      "eyebrow": "0.14em",
+      "telemetry": "0.06em",
+      "observatory": "0.03em",
+      "body": "0em",
+      "headingMd": "-0.015em",
+      "display": "-0.025em",
+      "displayHero": "-0.03em"
+    }
+  },
+  "folioMetrics": {
+    "columnWidthMm": {
+      "single": 89,
+      "oneHalf": 120,
+      "double": 180
+    },
+    "maxHeightMm": 170,
+    "fontPt": {
+      "panelLabel": 8,
+      "axisLabel": 7,
+      "base": 6.5,
+      "tick": 6,
+      "annotation": 5.5
+    },
+    "linePt": {
+      "axis": 0.5,
+      "data": 0.85,
+      "highlight": 1,
+      "context": 0.45,
+      "threshold": 0.45,
+      "callout": 0.45
+    },
+    "alpha": {
+      "ribbonFill": 0.22,
+      "scatterFill": 0.28,
+      "ellipseFill": 0.16,
+      "contextScatter": 0.42
+    }
+  },
+  "_vendor": {
+    "name": "Miravel Design System",
+    "version": "1.5.0",
+    "upstreamPath": "tokens/miravel.tokens.json (external design reference)",
+    "sourceSha256": "7f0672f3b6428b07b58323c96d4519150b1759f713a6b77b24884a72ee46e5f1",
+    "vendoredAt": "2026-12-19",
+    "scope": "Prism / Aether only; colour, glass, background and accessibility reference. Geometry is not extracted.",
+    "note": "Design-token source snapshot, vendored read-only. Runtime never reads the upstream checkout."
+  }
+}
