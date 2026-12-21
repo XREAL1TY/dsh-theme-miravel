@@ -2,11 +2,19 @@
 
 <p align="center">
   <img src="icon.svg" width="96" height="96" alt="镜岚 Miravel 棱镜图标">
+  <a href="https://github.com/deepseek-ai/deepseek-harness">
+    <img src="docs/assets/dsh-logo.svg" width="48" height="48" alt="DeepSeek Harness logo">
+  </a>
 </p>
 
 <p align="center">
   <strong>Prism 玻璃。Aether 色彩。本地壁纸。</strong><br>
   为 DeepSeek Harness 0.3.x 打造的视觉主题插件。
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="powered by dsh"></a>
 </p>
 
 <p align="center">
@@ -17,7 +25,7 @@
   <img src="docs/assets/preview-light.webp" alt="镜岚 Miravel 的 Clear 玻璃档位设置页，包含默认开启的 dsh-theme-miravel 总开关" width="820">
 </p>
 
-镜岚 Miravel 是一个独立的社区主题，为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+镜岚 Miravel 是一个独立的社区主题，并非 DeepSeek 官方产品。它为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 带来冷靛色的 Aether 调色板、两档 Prism 玻璃，以及浅色与深色独立的本地壁纸。它只改变色彩、玻璃材质、背景与可访问性；字体、圆角、阴影、层级、焦点环和布局仍由 DSH 掌管。
 
 ## 亮点
@@ -111,18 +119,6 @@ pnpm test               # node --test test/*.test.mjs
 - 提交 PR 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。
 
 贡献设计约束：只改色彩、玻璃、背景与可访问性；优先使用 DSH 语义 DOM 钩子而不是生成的类哈希；新增表面时同步维护 `--mvt-*` 玻璃变量与所有回退。
-
-## 为 DeepSeek Harness 打造
-
-<p align="center">
-  <a href="https://github.com/deepseek-ai/deepseek-harness">
-    <img src="docs/assets/dsh-logo.svg" width="64" height="64" alt="DeepSeek Harness logo">
-  </a>
-</p>
-
-镜岚 Miravel 是独立的社区主题，并非 DeepSeek 官方产品。DSH 名称与 logo 仅用于标明该插件所面向的平台，不代表官方认可或合作。
-
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 ## 许可证
 

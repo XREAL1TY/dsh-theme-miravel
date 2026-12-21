@@ -55,9 +55,16 @@ test('English is the pure-English default README and Simplified Chinese mirrors 
   assert.match(chinese, /简体中文 \| <a href="README.md">English<\/a>/)
   assert.match(chinese, /从 GitHub 安装/)
 
-  const badge = '[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)'
+  const dshBadge = '<a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="powered by dsh"></a>'
+  const licenseBadge = '<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>'
   for (const [name, doc] of [['README.md', english], ['README.zh-CN.md', chinese]]) {
-    assert.ok(doc.includes(badge), `${name} must use the unmodified official DSH badge`)
+    const firstSection = doc.indexOf('## ')
+    for (const badge of [dshBadge, licenseBadge]) {
+      const at = doc.indexOf(badge)
+      assert.ok(at > 0, `${name} must keep the linked badge artwork unchanged`)
+      assert.ok(at < firstSection, `${name} badges belong in the header, before the first section`)
+    }
+    assert.doesNotMatch(doc, /Built for DeepSeek Harness|为 DeepSeek Harness 打造/, `${name} has no separate platform attribution section`)
     for (const asset of ['icon.svg', 'docs/assets/preview-light.webp', 'docs/assets/preview-dark.webp', 'docs/assets/dsh-logo.svg']) {
       assert.ok(doc.includes(asset), `${name} must reference ${asset}`)
       assert.ok(statSync(resolve(root, asset)).size > 0, `${asset} exists and is non-empty`)

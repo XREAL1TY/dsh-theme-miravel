@@ -2,11 +2,19 @@
 
 <p align="center">
   <img src="icon.svg" width="96" height="96" alt="The Miravel prism icon">
+  <a href="https://github.com/deepseek-ai/deepseek-harness">
+    <img src="docs/assets/dsh-logo.svg" width="48" height="48" alt="DeepSeek Harness logo">
+  </a>
 </p>
 
 <p align="center">
   <strong>Prism glass. Aether color. Local wallpaper.</strong><br>
   A visual theme plugin for DeepSeek Harness 0.3.x.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="powered by dsh"></a>
 </p>
 
 <p align="center">
@@ -17,11 +25,11 @@
   <img src="docs/assets/preview-light.webp" alt="Miravel settings in the Clear glass tier, with the default-on dsh-theme-miravel master switch" width="820">
 </p>
 
-Miravel is an independent community theme for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
-It brings a cool indigo Aether palette, two tiers of Prism glass and local light and dark
-wallpapers to the DeepSeek Harness (DSH) interface. It changes color, glass material,
-background and accessibility only. Typography, radii, shadows, elevation, focus rings and
-layout stay owned by DSH.
+Miravel is an independent community theme for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness),
+not an official DeepSeek product. It brings a cool indigo Aether palette, two tiers of Prism
+glass and local light and dark wallpapers to the DeepSeek Harness (DSH) interface. It changes
+color, glass material, background and accessibility only. Typography, radii, shadows,
+elevation, focus rings and layout stay owned by DSH.
 
 ## Highlights
 
@@ -176,20 +184,6 @@ GitHub installs require no build step or install-time script approval.
 Design constraints for contributors: keep changes to color, glass, background and
 accessibility; prefer semantic DSH DOM hooks over generated class hashes; keep `--mvt-*`
 glass variables and every fallback in sync when adding a surface.
-
-## Built for DeepSeek Harness
-
-<p align="center">
-  <a href="https://github.com/deepseek-ai/deepseek-harness">
-    <img src="docs/assets/dsh-logo.svg" width="64" height="64" alt="DeepSeek Harness logo">
-  </a>
-</p>
-
-Miravel is an independent community theme, not an official DeepSeek product. The DSH name
-and logo are used only to identify the platform this plugin is built for; no endorsement is
-implied.
-
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 ## License
 
