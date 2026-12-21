@@ -14,8 +14,13 @@ pnpm test
 ```
 
 `pnpm build` regenerates `client.js` from `src/`. Edit `src/`, not the generated bundle.
-Install the checkout directory from DSH's Plugin Manager and reload the app to try a change
-in the desktop profile. The theme targets DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`.
+The theme targets DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`.
+
+The supported user installation is **Plugins → Add plugin** in DSH with the GitHub
+repository address; see the README Install section. Keep the committed `client.js`,
+`cordis.patch.yml`, locale files and manifest in sync with the source in every push. Do not
+replace GitHub distribution with a local-path or `link:` workflow. A checkout link may be
+used only as a disposable development setup for live UI work.
 
 ## Design constraints
 

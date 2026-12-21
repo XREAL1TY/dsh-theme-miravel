@@ -95,6 +95,17 @@ Run `pnpm checking` and `pnpm test` before considering a change complete.
   `.gitignore` already covers these. Keep publishable files within the package allowlist.
 - Check `git status` before finishing. Do not leave unrelated local artifacts staged.
 
+## Distribution
+
+The supported installation path is **Plugins → Add plugin** in DSH using the public GitHub
+repository address, not a local directory or `link:` dependency. Keep it a self-contained
+Git-installable bundle: commit the regenerated `client.js`, `cordis.patch.yml`, manifest,
+locales and `icon.svg`, keep runtime `dependencies` empty (DSH supplies React), and do not
+add `prepare`/`install` lifecycle scripts or require a post-checkout build. `pnpm build` is
+a contributor command; consumers install the committed artifact through the plugin manager.
+When a remote is known, keep `repository`/`homepage` metadata and install copy aligned with
+its real URL. Never publish local absolute paths, profile links or private reports.
+
 ## Git and commit conventions
 
 Use small, atomic commits: one logical change per commit, with its tests and any
