@@ -1,0 +1,70 @@
+{
+  "name": "dsh-theme-miravel",
+  "version": "0.1.0",
+  "description": "镜岚 Miravel — Aether colour, glass and local wallpaper for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "dsh-theme-miravel contributors",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "miravel",
+    "glass"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "scripts",
+    "test",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "src"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "packageManager": "pnpm@12.8.1",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "checking": "node --check index.js && node --check client.js && node scripts/check-tokens.mjs && node scripts/check-contrast.mjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "3.20.1",
+    "esbuild": "^0.28.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}

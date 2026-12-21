@@ -1,0 +1,28 @@
+# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+.npm-cache/
+*.tgz
+*.tsbuildinfo
+
+# Local validation output and maintainer notes (not part of the public source)
+reports/
+coverage/
+.nyc_output/
+*.tmp
+*.tmp.*
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

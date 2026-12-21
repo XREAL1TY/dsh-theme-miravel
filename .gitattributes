@@ -1,0 +1,11 @@
+# Normalize text files for contributors on every platform.
+* text=auto eol=lf
+
+*.png binary
+*.webp binary
+*.jpg binary
+*.ico binary
+
+# Generated bundle: keep it tracked for DSH directory installs, collapse diffs.
+client.js linguist-generated=true
+pnpm-lock.yaml linguist-generated=true
