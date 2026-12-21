@@ -25,7 +25,7 @@ The original `dsh-theme-miravel` code and documentation are licensed under MIT; 
 ## DeepSeek Harness and development dependencies
 
 DeepSeek Harness token names and API contracts are referenced for interoperability. No
-DSH source code is bundled. React and the React JSX runtime remain external and are
+DSH runtime source code is bundled. React and the React JSX runtime remain external and are
 supplied by the DSH Web module table. React and ReactDOM are installed as development-only
 dependencies for the settings render tests and are not bundled into `client.js`; esbuild
 and schemastery are development-only too. Those packages and their transitive
@@ -34,3 +34,15 @@ file.
 
 DeepSeek Harness and the Miravel names are used only to describe compatibility and
 provenance. No endorsement or trademark grant is implied.
+
+## DeepSeek Harness logo artwork
+
+- **Work:** the DeepSeek Harness icon/logo, `website/public/favicon.svg` from
+  [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
+- **Revision retrieved:** [`9e7a0955611d0ce6ad198b8b750cbb90ee1d120b`](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/website/public/favicon.svg).
+- **Use here:** an unmodified copy at `docs/assets/dsh-logo.svg` for README attribution.
+  Its SHA-256 is `035b68e57ac4490f6880e25f4e7f534d7b50b249308ccea77af34cc5d9e840c3`.
+- **License:** the upstream repository's MIT License, Copyright (c) 2026 DeepSeek. The
+  complete license text is included at `docs/assets/dsh-logo.LICENSE`.
+- **Trademark note:** the logo identifies the platform Miravel is built for. Its use does
+  not imply that Miravel is an official DeepSeek product or is endorsed by DeepSeek.

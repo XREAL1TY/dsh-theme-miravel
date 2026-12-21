@@ -7,9 +7,9 @@ The plugin targets DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a vulnerability. Once this repository is hosted,
-report it through the host's private vulnerability reporting / security-advisory channel
-with:
+Please do not open a public issue for a vulnerability. Report it through this repository's
+private vulnerability reporting or security-advisory channel when available, or contact
+the maintainer privately, with:
 
 - the affected version and DeepSeek Harness version;
 - steps to reproduce and the impact;
