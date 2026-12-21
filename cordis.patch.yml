@@ -1,0 +1,11 @@
+# The theme owns one profile entry. Its id is also the volatile Config
+# namespace read by ctx.configForms and the settings UI.
+- insert:
+    - id: dsh-theme-miravel
+      name: 'dsh-theme-miravel'
+      config:
+        glassTier: regular
+        wallpaperLight: ''
+        wallpaperDark: ''
+        wallpaperBlur: 32
+        wallpaperWash: 86
