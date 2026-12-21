@@ -64,26 +64,42 @@ breadcrumb in the top header.
 DSH plugins use internal client APIs and presentation hooks; a later DSH release may need
 selector or token updates. Please include your DSH version and platform in bug reports.
 
-## Install
+## Install from GitHub
 
-1. Clone or download the repository and, if needed, build it:
+Install through DeepSeek Harness's own plugin system. No clone into the profile, manual
+link, npm publication or pre-install build is required: the repository commits the built
+`client.js` and bundle metadata that the plugin manager consumes.
 
-   ```sh
-   git clone <repository-url> dsh-theme-miravel
-   cd dsh-theme-miravel
-   pnpm install --frozen-lockfile
-   pnpm build
+1. Push this repository to GitHub. Keep the committed `client.js`, `cordis.patch.yml`,
+   `package.json`, `index.js`, `locale/`, `icon.svg` and `docs/` together; they are part of
+   the installable package.
+2. In DeepSeek Harness open **Plugins → Add plugin** (Chinese UI: **插件 → 添加插件**).
+3. Enter the GitHub repository address, replacing `<owner>` with the GitHub account:
+
+   ```text
+   https://github.com/<owner>/dsh-theme-miravel
    ```
 
-2. In DeepSeek Harness, open **Plugin Manager**, add the package directory
-   `/absolute/path/to/dsh-theme-miravel` (or point the `plugin_manager` tool at that
-   directory), and enable it.
-3. Reload the existing DSH window. No replacement web server is needed. Do not enable a
-   second theme that also calls `overrideTokens`.
-4. Open **Settings → 镜岚 Miravel** to use the default-on `dsh-theme-miravel` switch, choose
+   The `author`/`org` shorthand `github:<owner>/dsh-theme-miravel` is also accepted. The
+   default branch is used unless a revision is appended. To pin a reproducible revision:
+
+   ```text
+   https://github.com/<owner>/dsh-theme-miravel#<full-40-character-commit-sha>
+   ```
+
+4. Choose **Install** (**安装**) and confirm. DSH's plugin manager fetches the repository,
+   validates the bundle declaration and compatibility range, installs it as a profile
+   dependency and enables it automatically. Do not add a local path for a normal install.
+   If an older development copy is already installed, remove it in **Plugins** first;
+   otherwise the plugin manager reports that `dsh-theme-miravel` is already installed.
+5. If DSH asks to reload or restart, do so. Do not enable a second theme that also calls
+   `overrideTokens`.
+6. Open **Settings → 镜岚 Miravel** to use the default-on `dsh-theme-miravel` switch, choose
    the glass tier, and set wallpaper and blur/wash.
 
-The package is currently distributed from source; no npm registry publication is implied.
+This is a GitHub-distributed DSH bundle, not a published npm package. The only supported
+user install path is the GitHub address above through DSH's plugin manager; local
+directory installation is for plugin development only.
 
 ## Configuration
 
@@ -137,7 +153,7 @@ pnpm test               # node --test test/*.test.mjs
 The checks write machine-readable and narrative reports under `reports/`; that directory is
 local verification output and is intentionally git-ignored, as are dependencies, caches,
 `.env*` files and editor/OS clutter. `client.js` is generated but kept in source control so
-a checkout can be installed directly.
+GitHub installs require no build step or install-time script approval.
 
 - [docs/DETAIL.md](docs/DETAIL.md) describes the architecture, token/glass layers, routes and
   verification boundary.
