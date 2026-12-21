@@ -4,6 +4,14 @@
   "description": "镜岚 Miravel — Aether colour, glass and local wallpaper for DeepSeek Harness.",
   "license": "MIT",
   "author": "dsh-theme-miravel contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XREAL1TY/dsh-theme-miravel.git"
+  },
+  "homepage": "https://github.com/XREAL1TY/dsh-theme-miravel#readme",
+  "bugs": {
+    "url": "https://github.com/XREAL1TY/dsh-theme-miravel/issues"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -31,6 +39,7 @@
     "test",
     "icon.svg",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "CONTRIBUTING.md",
     "SECURITY.md",
