@@ -27,10 +27,7 @@ export const GLASS_PANELS = Object.freeze([
   '[data-changed-files]', // "Edited N files" card in the conversation
   '[data-presented-file]', // presented output/file cards in the conversation
   '[data-session-panel]', // right-hand environment / context session panel
-  // Only the conversation toolbar has a wallpaper-painted backdrop. DSH's
-  // other window-drag headers (for example the Plugin Manager page bar) sit
-  // over the opaque canvas, where a light tint reads as a solid white slab.
-  '[data-dsh-center-col] header[data-window-drag]',
+  'header[data-window-drag]', // conversation header / menu bar at the top
   'dialog.cm-display-dialog', // dsh-cost-meter's enlarged display editor opened from Settings
 ])
 

@@ -27,15 +27,10 @@ animation. DSH 0.3.0-rc.4 is the tested runtime range.
    bounds stay 212px / 612px at 824px modal width).
    The additional glass panes in `GLASS_PANELS` (`[data-cm-sidebar-card]`,
    `[data-message-bubble]`, `[data-changed-files]`, `[data-presented-file]`,
-   `[data-session-panel]`, `[data-dsh-center-col] header[data-window-drag]`) and
-   `GLASS_FIELDS` (native text-entry `input`s, `textarea`s and `select`s scoped to
-   `[data-shortcut-modal="settings"]`; hidden, button, checkbox, radio, range, file and
-   colour inputs excluded) receive direct tint/blur rather than globally alpha-blending
-   content tokens. The conversation-only header selector is deliberate: the Plugin Manager's
-   `data-plugin-bar::before` paints the opaque canvas across its page-wide bar, so the same
-   light glass tint turned that whole strip near-white. The generic `header[data-window-drag]`
-   must not be a glass target; opaque global panels keep their native header background.
-   Their material variables
+   `[data-session-panel]`, `header[data-window-drag]`) and `GLASS_FIELDS` (native text-entry
+   `input`s, `textarea`s and `select`s scoped to `[data-shortcut-modal="settings"]`; hidden,
+   button, checkbox, radio, range, file and colour inputs excluded) receive direct tint/blur
+   rather than globally alpha-blending content tokens. Their material variables
    (`--changes-fill`, `--deliverable-fill` and hover variants) are rebound so opaque child
    fills do not cover the glass. The cost-meter card's high-specificity upstream background
    selector is beaten by repeating its semantic attribute, not by `!important`.
@@ -140,24 +135,16 @@ stay available; only themed output is removed. Host boot rows vanish on the next
 
 ## Wallpaper
 
-The main conversation paints its wallpaper on the outer frame selected by
-`[data-dsh-center-col] div[data-phase]:has([data-conversation-content])`. That frame spans the
-toolbar and scrolling content, giving the glass conversation header a real painted
-backdrop instead of an opaque canvas. DSH's own `[data-conversation-content]` stage is
-suppressed only inside that main frame, so its two pseudo layers never double-paint.
-Embedded conversations keep `[data-conversation-content]` as their stage. The expanded
-`[data-sidebar-right-panel][data-sidebar-right-open]` remains independent; DSH keeps it
-mounted off-screen when collapsed and slides only its children, so gating by
-`data-sidebar-right-open` is required to avoid painting while collapsed.
-The outer frame and each inner stage have a `::before` fill and an `::after` main layer. The
-fill is either Aurora or the same uploaded image as `cover` with
-`blur(56px) saturate(112%)`, a 144 px overscan and matching clip. The main layer is the veil
-gradient over the uploaded `contain` image, with
+Only `[data-conversation-content]` and the expanded
+`[data-sidebar-right-panel][data-sidebar-right-open]` are stages. DSH keeps the right panel
+mounted off-screen when collapsed and slides only its children; gating the panel stage by
+`data-sidebar-right-open` is required so its pseudo-elements do not paint while collapsed.
+Each stage has a `::before` fill and an `::after` main layer. The fill is either Aurora or the same uploaded
+image as `cover` with `blur(56px) saturate(112%)`, a 144 px overscan and matching clip. The
+main layer is the veil gradient over the uploaded `contain` image, with
 `filter: blur(var(--mvt-wp-blur)) saturate(106%)`. The default `--mvt-wp-blur` is `32px`; the
-veil follows `wallpaperWash` (default 86%). The frame gets `isolation: isolate` and a
-transparent background so its negative-z pseudo layers sit above the frame's canvas and
-below its content. Changing either slider only rewrites CSS variables and never re-uploads
-or re-decodes.
+veil follows `wallpaperWash` (default 86%). Changing either slider only rewrites CSS variables
+and never re-uploads or re-decodes.
 
 A config value of `upload` with no Host file is painted as Aurora. The client checks the
 fixed slot with HEAD, then actually preloads the image to catch truncated/corrupt files that

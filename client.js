@@ -234,10 +234,8 @@ var __MVT_PLUGIN__ = (() => {
     // presented output/file cards in the conversation
     "[data-session-panel]",
     // right-hand environment / context session panel
-    // Only the conversation toolbar has a wallpaper-painted backdrop. DSH's
-    // other window-drag headers (for example the Plugin Manager page bar) sit
-    // over the opaque canvas, where a light tint reads as a solid white slab.
-    "[data-dsh-center-col] header[data-window-drag]",
+    "header[data-window-drag]",
+    // conversation header / menu bar at the top
     "dialog.cm-display-dialog"
     // dsh-cost-meter's enlarged display editor opened from Settings
   ]);
@@ -798,8 +796,6 @@ var __MVT_PLUGIN__ = (() => {
     "[data-sidebar-right-panel][data-sidebar-right-open]"
   ]);
   var STAGE_JOINED = STAGE_SELECTORS.join(",\n");
-  var CONVERSATION_BACKDROP_SELECTOR = "[data-dsh-center-col] div[data-phase]:has([data-conversation-content])";
-  var WALLPAPER_PAINT_SELECTORS = Object.freeze([CONVERSATION_BACKDROP_SELECTOR, ...STAGE_SELECTORS]);
   var WALLPAPER_ROUTE = "/dsh-theme-miravel/wallpaper";
   var WALLPAPER_UPLOAD_ROUTE = "/dsh-theme-miravel/wallpaper/upload";
   var WALLPAPER_MAX_BYTES = 20 * 1024 * 1024;
@@ -885,16 +881,16 @@ ${lines.join("\n")}
 }`;
   }
   function fillPseudo() {
-    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `${selector}::before`).join(",\n")}`;
+    return `${STAGE_SELECTORS.map((selector) => `${selector}::before`).join(",\n")}`;
   }
   function mainPseudo() {
-    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `${selector}::after`).join(",\n")}`;
+    return `${STAGE_SELECTORS.map((selector) => `${selector}::after`).join(",\n")}`;
   }
   function darkFillPseudo() {
-    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::before`).join(",\n")}`;
+    return `${STAGE_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::before`).join(",\n")}`;
   }
   function darkMainPseudo() {
-    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::after`).join(",\n")}`;
+    return `${STAGE_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::after`).join(",\n")}`;
   }
   function wallpaperCss(configInput, availability = void 0) {
     const config = normalizeConfig(configInput);
@@ -902,10 +898,6 @@ ${lines.join("\n")}
       "/* Stage geometry. The right panel is already absolute; isolation only while open. */",
       "[data-conversation-content] { position: relative; isolation: isolate; }",
       "[data-sidebar-right-panel][data-sidebar-right-open] { isolation: isolate; }",
-      "/* Main conversation: one backdrop behind both its toolbar and content. */",
-      `${CONVERSATION_BACKDROP_SELECTOR} { position: relative; isolation: isolate; background-color: transparent; }`,
-      `${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::before,`,
-      `${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::after { display: none; }`,
       "",
       "/* Edge extension (custom: same image cover + fixed blur) or Aurora pools. */",
       `${fillPseudo()} {`,
