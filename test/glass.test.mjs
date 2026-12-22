@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { GLASS } from '../src/shared/palette.js'
-import { baseThemeCss, GLASS_FIELDS, GLASS_MENUS, GLASS_PANELS, GLASS_RIGHT_SIDEBAR_PANE, GLASS_SETTINGS_MATERIALS, GLASS_SETTINGS_SCOPE, GLASS_SURFACES, GLASS_TRANSPARENT_SECTIONS, glassCss } from '../src/shared/glass.js'
+import { baseThemeCss, GLASS_COMPOSER_SEAT, GLASS_FIELDS, GLASS_MENUS, GLASS_PANELS, GLASS_RIGHT_SIDEBAR_PANE, GLASS_SETTINGS_MATERIALS, GLASS_SETTINGS_SCOPE, GLASS_SURFACES, GLASS_TRANSPARENT_SECTIONS, glassCss } from '../src/shared/glass.js'
 import { DEFAULT_CONFIG } from '../src/shared/config.js'
 import { tokensFor } from '../src/shared/tokens.js'
 
@@ -113,8 +113,11 @@ test('the right Sidebar paints its tint once, across the whole wallpaper stage',
 })
 
 test('the composer seat no longer paints an opaque canvas rectangle over the wallpaper', () => {
-  const rule = 'html body [data-composer-seat] { background-image: none; }'
+  assert.equal(GLASS_COMPOSER_SEAT, '[data-composer-seat][data-conversation-region="composer"][data-composer-seat]')
+  const rule = `html body ${GLASS_COMPOSER_SEAT} { background-image: none; }`
   assert.ok(bare.includes(rule), 'the seat fill is cleared without changing the card layout or material')
+  const [element, active, duplicate] = GLASS_COMPOSER_SEAT.match(/\[[^\]]+\]/g)
+  assert.equal(`${element}${active}${duplicate}`, GLASS_COMPOSER_SEAT, 'the three attributes outrank DSH\'s active root/seat selector')
   assert.ok(bare.includes('[data-composer-card] { --dsw-specific-input-major: var(--mvt-glass-tint); }'), 'the card keeps its own glass')
   assert.match(css, /--dsw-specific-input-major: var\(--mvt-glass-solid\)/)
 })

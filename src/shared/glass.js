@@ -89,6 +89,13 @@ export const GLASS_TRANSPARENT_SECTIONS = Object.freeze([
  */
 export const GLASS_RIGHT_SIDEBAR_PANE = '[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface] [data-dockkit-host="dock"] > [data-dockkit-pane]'
 
+/**
+ * DSH's active-phase rule outranks a simple attribute selector and fades the
+ * composer seat to opaque --dsw-alias-bg-base. Repeat its semantic attribute
+ * (as with the cost-meter card) to clear that paint without `!important`.
+ */
+export const GLASS_COMPOSER_SEAT = '[data-composer-seat][data-conversation-region="composer"][data-composer-seat]'
+
 export const GLASS_SURFACES = Object.freeze([
   '[data-composer-card]',
   '[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface]',
@@ -146,7 +153,7 @@ function glassAnchors() {
     `${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: transparent; }`,
     '/* DSH fades its composer seat into an opaque canvas. Over the wallpaper that',
     '   reads as a bright rectangle behind the glass card. Keep only the card paint. */',
-    'html body [data-composer-seat] { background-image: none; }',
+    `${glassTarget(GLASS_COMPOSER_SEAT)} { background-image: none; }`,
     '',
     '/* Settings keeps the dialog glass through its cards and compact controls.',
     '   These aliases build on the active Regular/Clear and light/dark tint, then',

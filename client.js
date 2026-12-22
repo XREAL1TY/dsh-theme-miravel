@@ -278,6 +278,7 @@ var __MVT_PLUGIN__ = (() => {
     `${GLASS_SETTINGS_SCOPE} .cm-section`
   ]);
   var GLASS_RIGHT_SIDEBAR_PANE = '[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface] [data-dockkit-host="dock"] > [data-dockkit-pane]';
+  var GLASS_COMPOSER_SEAT = '[data-composer-seat][data-conversation-region="composer"][data-composer-seat]';
   var GLASS_SURFACES = Object.freeze([
     "[data-composer-card]",
     "[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface]",
@@ -326,7 +327,7 @@ var __MVT_PLUGIN__ = (() => {
       `${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: transparent; }`,
       "/* DSH fades its composer seat into an opaque canvas. Over the wallpaper that",
       "   reads as a bright rectangle behind the glass card. Keep only the card paint. */",
-      "html body [data-composer-seat] { background-image: none; }",
+      `${glassTarget(GLASS_COMPOSER_SEAT)} { background-image: none; }`,
       "",
       "/* Settings keeps the dialog glass through its cards and compact controls.",
       "   These aliases build on the active Regular/Clear and light/dark tint, then",

@@ -48,8 +48,9 @@ animation. DSH 0.3.0-rc.4 is the tested runtime range.
    fallback restores that pane's opaque `--mvt-glass-solid` fill.
    The composer seat normally fades to an opaque canvas through an inline gradient
    painted behind its card. Over the wallpaper that left a large near-white rectangle
-   extending beyond the blurred card. `html body [data-composer-seat]` now clears only
-   `background-image`; the card keeps its scoped tint, `backdrop-filter`, and opaque
+   extending beyond the blurred card. `GLASS_COMPOSER_SEAT` clears only
+   `background-image`; its repeated seat attribute outranks DSH's active-phase gradient
+   without `!important`. The card keeps its scoped tint, `backdrop-filter`, and opaque
    accessibility fill. Neither correction changes layout or uses `!important`.
    `GLASS_MENUS` targets DSH's shared `[data-menu-material="translucent"]` surface and
    rebinds `--dsw-menu-surface-fill` / `--dsw-menu-backdrop-filter` on it. The blur stays on
