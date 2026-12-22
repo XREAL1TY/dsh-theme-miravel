@@ -49,7 +49,7 @@
 
 ## 环境要求与兼容性
 
-- DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`；0.1.0 版在 DSH 0.3.0-rc.4 上测试。
+- DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`；0.1.1 版在 DSH 0.3.0-rc.4 上测试。
 - 安装由 DSH 自带的插件管理器使用仓库中已提交的 `client.js` 完成，安装机器**不需要** Node.js 或 pnpm。
 - 从源码构建与测试需要 Node.js 24+ 和 pnpm 12.8.1，已在 `package.json` 中固定。
 
@@ -77,7 +77,7 @@ Miravel 以 GitHub 仓库分发，并未发布到 npm。请通过 DSH 自带的�
 5. 如果 DSH 提示刷新或重启，请照做。不要同时启用另一个也调用 `overrideTokens` 的主题。
 6. 打开 **设置 → 镜岚 Miravel** 配置主题。开关默认开启。
 
-0.1.0 是首个公开版本。版本说明见
+最新版本为 v0.1.1。版本说明与历史版本见
 [Releases 页面](https://github.com/XREAL1TY/dsh-theme-miravel/releases)。
 
 ## 配置
