@@ -234,8 +234,10 @@ var __MVT_PLUGIN__ = (() => {
     // presented output/file cards in the conversation
     "[data-session-panel]",
     // right-hand environment / context session panel
-    "header[data-window-drag]",
-    // conversation header / menu bar at the top
+    // Only the conversation toolbar has a wallpaper-painted backdrop. DSH's
+    // other window-drag headers (for example the Plugin Manager page bar) sit
+    // over the opaque canvas, where a light tint reads as a solid white slab.
+    "[data-dsh-center-col] header[data-window-drag]",
     "dialog.cm-display-dialog"
     // dsh-cost-meter's enlarged display editor opened from Settings
   ]);
@@ -275,6 +277,7 @@ var __MVT_PLUGIN__ = (() => {
   var GLASS_TRANSPARENT_SECTIONS = Object.freeze([
     `${GLASS_SETTINGS_SCOPE} .cm-section`
   ]);
+  var GLASS_RIGHT_SIDEBAR_PANE = '[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface] [data-dockkit-host="dock"] > [data-dockkit-pane]';
   var GLASS_SURFACES = Object.freeze([
     "[data-composer-card]",
     "[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface]",
@@ -319,6 +322,11 @@ var __MVT_PLUGIN__ = (() => {
       "[data-composer-card] { --dsw-specific-input-major: var(--mvt-glass-tint); }",
       "[data-sidebar-right-panel][data-sidebar-right-open] { --dsw-alias-bg-base: var(--mvt-glass-tint); }",
       '[role="dialog"][aria-modal="true"] { --dsw-alias-bg-layer-2: var(--mvt-glass-tint); }',
+      "/* The right Sidebar tint is painted once by its wallpaper stage. */",
+      `${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: transparent; }`,
+      "/* DSH fades its composer seat into an opaque canvas. Over the wallpaper that",
+      "   reads as a bright rectangle behind the glass card. Keep only the card paint. */",
+      "html body [data-composer-seat] { background-image: none; }",
       "",
       "/* Settings keeps the dialog glass through its cards and compact controls.",
       "   These aliases build on the active Regular/Clear and light/dark tint, then",
@@ -374,6 +382,7 @@ var __MVT_PLUGIN__ = (() => {
       "    backdrop-filter: none;",
       "    -webkit-backdrop-filter: none;",
       "  }",
+      `  ${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: var(--mvt-glass-solid); }`,
       '  [role="dialog"][aria-modal="true"] {',
       "    --dsw-alias-bg-layer-2: var(--mvt-glass-solid);",
       "    backdrop-filter: none;",
@@ -417,6 +426,7 @@ var __MVT_PLUGIN__ = (() => {
         "    -webkit-backdrop-filter: none;",
         "  }"
       ]),
+      `  ${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: var(--mvt-glass-solid); }`,
       ...GLASS_MENUS.map((selector) => `  ${selector} { --dsw-menu-surface-fill: var(--mvt-glass-solid); --dsw-menu-backdrop-filter: none; }`),
       "}"
     ].join("\n");
@@ -796,6 +806,8 @@ var __MVT_PLUGIN__ = (() => {
     "[data-sidebar-right-panel][data-sidebar-right-open]"
   ]);
   var STAGE_JOINED = STAGE_SELECTORS.join(",\n");
+  var CONVERSATION_BACKDROP_SELECTOR = "[data-dsh-center-col] div[data-phase]:has([data-conversation-content])";
+  var WALLPAPER_PAINT_SELECTORS = Object.freeze([CONVERSATION_BACKDROP_SELECTOR, ...STAGE_SELECTORS]);
   var WALLPAPER_ROUTE = "/dsh-theme-miravel/wallpaper";
   var WALLPAPER_UPLOAD_ROUTE = "/dsh-theme-miravel/wallpaper/upload";
   var WALLPAPER_MAX_BYTES = 20 * 1024 * 1024;
@@ -881,16 +893,16 @@ ${lines.join("\n")}
 }`;
   }
   function fillPseudo() {
-    return `${STAGE_SELECTORS.map((selector) => `${selector}::before`).join(",\n")}`;
+    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `${selector}::before`).join(",\n")}`;
   }
   function mainPseudo() {
-    return `${STAGE_SELECTORS.map((selector) => `${selector}::after`).join(",\n")}`;
+    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `${selector}::after`).join(",\n")}`;
   }
   function darkFillPseudo() {
-    return `${STAGE_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::before`).join(",\n")}`;
+    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::before`).join(",\n")}`;
   }
   function darkMainPseudo() {
-    return `${STAGE_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::after`).join(",\n")}`;
+    return `${WALLPAPER_PAINT_SELECTORS.map((selector) => `body[data-ds-dark-theme] ${selector}::after`).join(",\n")}`;
   }
   function wallpaperCss(configInput, availability = void 0) {
     const config = normalizeConfig(configInput);
@@ -898,6 +910,10 @@ ${lines.join("\n")}
       "/* Stage geometry. The right panel is already absolute; isolation only while open. */",
       "[data-conversation-content] { position: relative; isolation: isolate; }",
       "[data-sidebar-right-panel][data-sidebar-right-open] { isolation: isolate; }",
+      "/* Main conversation: one backdrop behind both its toolbar and content. */",
+      `${CONVERSATION_BACKDROP_SELECTOR} { position: relative; isolation: isolate; background-color: transparent; }`,
+      `${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::before,`,
+      `${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::after { display: none; }`,
       "",
       "/* Edge extension (custom: same image cover + fixed blur) or Aurora pools. */",
       `${fillPseudo()} {`,
@@ -934,6 +950,16 @@ ${lines.join("\n")}
       `${darkMainPseudo()} {`,
       "  background-image: var(--mvt-wp-main-dark);",
       "  filter: var(--mvt-wp-main-filter-dark);",
+      "}",
+      "",
+      "/* The open right Sidebar is one continuous glass pane. Tint its wallpaper",
+      "   stage up front so gaps in docked content cannot expose a sharp rectangle. */",
+      "[data-sidebar-right-panel][data-sidebar-right-open]::after {",
+      "  background-image: linear-gradient(var(--mvt-glass-tint), var(--mvt-glass-tint)), var(--mvt-wp-main-light);",
+      "  background-size: 100% 100%, 100% 100%, contain;",
+      "}",
+      "body[data-ds-dark-theme] [data-sidebar-right-panel][data-sidebar-right-open]::after {",
+      "  background-image: linear-gradient(var(--mvt-glass-tint), var(--mvt-glass-tint)), var(--mvt-wp-main-dark);",
       "}",
       "",
       "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {",

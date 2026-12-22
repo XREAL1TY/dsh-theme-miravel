@@ -1,13 +1,15 @@
 /**
- * Layer 0 inside exactly two stages: the interactive conversation body and the
- * right Sidebar. Aurora is the default. Local uploads use a contain main image
- * over a same-image cover blur extension; blur and wash are CSS variables, so
- * moving either slider never re-uploads or decodes the image again.
+ * The wallpaper paints behind the main conversation frame (toolbar plus
+ * content), the inner conversation stage for embedded conversations, and the
+ * expanded right Sidebar. Aurora is the default. Local uploads use a contain
+ * main image over a same-image cover blur extension; blur and wash are CSS
+ * variables, so moving either slider never re-uploads or decodes the image
+ * again.
  */
 import { AURORA, DARK, LIGHT, alpha } from './palette.js'
 import { DEFAULT_CONFIG, normalizeConfig } from './config.js'
 
-/** The only two wallpaper stages. Never add body/root/left-sidebar here. */
+/** The inner stages plus the main-frame backdrop. Never add body/root/left-sidebar here. */
 export const STAGE_SELECTORS = Object.freeze([
   '[data-conversation-content]',
   // DSH keeps the right panel mounted off-screen while collapsed (its own
@@ -16,6 +18,17 @@ export const STAGE_SELECTORS = Object.freeze([
   '[data-sidebar-right-panel][data-sidebar-right-open]',
 ])
 export const STAGE_JOINED = STAGE_SELECTORS.join(',\n')
+
+/**
+ * The main conversation frame spans its toolbar and scroll body. DSH paints the
+ * frame's own canvas behind the toolbar, so a transparent glass header there
+ * would only blur a flat colour. Paint the active wallpaper on that frame as
+ * well; the nested content stage is suppressed for main conversations so the
+ * two layers never double their tint. Embedded conversations keep their own
+ * content stage, and the right Sidebar remains an independent stage.
+ */
+export const CONVERSATION_BACKDROP_SELECTOR = '[data-dsh-center-col] div[data-phase]:has([data-conversation-content])'
+export const WALLPAPER_PAINT_SELECTORS = Object.freeze([CONVERSATION_BACKDROP_SELECTOR, ...STAGE_SELECTORS])
 export const WALLPAPER_ROUTE = '/dsh-theme-miravel/wallpaper'
 export const WALLPAPER_UPLOAD_ROUTE = '/dsh-theme-miravel/wallpaper/upload'
 export const WALLPAPER_MAX_BYTES = 20 * 1024 * 1024
@@ -128,28 +141,32 @@ export function wallpaperVariablesCss(configInput, availability = undefined) {
 }
 
 function fillPseudo() {
-  return `${STAGE_SELECTORS.map(selector => `${selector}::before`).join(',\n')}`
+  return `${WALLPAPER_PAINT_SELECTORS.map(selector => `${selector}::before`).join(',\n')}`
 }
 
 function mainPseudo() {
-  return `${STAGE_SELECTORS.map(selector => `${selector}::after`).join(',\n')}`
+  return `${WALLPAPER_PAINT_SELECTORS.map(selector => `${selector}::after`).join(',\n')}`
 }
 
 function darkFillPseudo() {
-  return `${STAGE_SELECTORS.map(selector => `body[data-ds-dark-theme] ${selector}::before`).join(',\n')}`
+  return `${WALLPAPER_PAINT_SELECTORS.map(selector => `body[data-ds-dark-theme] ${selector}::before`).join(',\n')}`
 }
 
 function darkMainPseudo() {
-  return `${STAGE_SELECTORS.map(selector => `body[data-ds-dark-theme] ${selector}::after`).join(',\n')}`
+  return `${WALLPAPER_PAINT_SELECTORS.map(selector => `body[data-ds-dark-theme] ${selector}::after`).join(',\n')}`
 }
 
-/** Stage rules only: exactly the two allowed anchors and their pseudo-elements. */
+/** Backdrop and stage rules: the main outer frame, inner stages and right Sidebar. */
 export function wallpaperCss(configInput, availability = undefined) {
   const config = normalizeConfig(configInput)
   return [
     '/* Stage geometry. The right panel is already absolute; isolation only while open. */',
     '[data-conversation-content] { position: relative; isolation: isolate; }',
     '[data-sidebar-right-panel][data-sidebar-right-open] { isolation: isolate; }',
+    '/* Main conversation: one backdrop behind both its toolbar and content. */',
+    `${CONVERSATION_BACKDROP_SELECTOR} { position: relative; isolation: isolate; background-color: transparent; }`,
+    `${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::before,`,
+    `${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::after { display: none; }`,
     '',
     '/* Edge extension (custom: same image cover + fixed blur) or Aurora pools. */',
     `${fillPseudo()} {`,
@@ -186,6 +203,16 @@ export function wallpaperCss(configInput, availability = undefined) {
     `${darkMainPseudo()} {`,
     '  background-image: var(--mvt-wp-main-dark);',
     '  filter: var(--mvt-wp-main-filter-dark);',
+    '}',
+    '',
+    '/* The open right Sidebar is one continuous glass pane. Tint its wallpaper',
+    '   stage up front so gaps in docked content cannot expose a sharp rectangle. */',
+    '[data-sidebar-right-panel][data-sidebar-right-open]::after {',
+    '  background-image: linear-gradient(var(--mvt-glass-tint), var(--mvt-glass-tint)), var(--mvt-wp-main-light);',
+    '  background-size: 100% 100%, 100% 100%, contain;',
+    '}',
+    'body[data-ds-dark-theme] [data-sidebar-right-panel][data-sidebar-right-open]::after {',
+    '  background-image: linear-gradient(var(--mvt-glass-tint), var(--mvt-glass-tint)), var(--mvt-wp-main-dark);',
     '}',
     '',
     '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {',

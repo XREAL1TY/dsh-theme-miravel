@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DEFAULT_CONFIG } from '../src/shared/config.js'
 import {
+  CONVERSATION_BACKDROP_SELECTOR,
   STAGE_SELECTORS,
+  WALLPAPER_PAINT_SELECTORS,
   WALLPAPER_FILL_FILTER,
   WALLPAPER_MAIN_SATURATION,
   auroraImage,
@@ -36,22 +38,52 @@ const AVIF = Buffer.concat([Buffer.from([0, 0, 0, 20]), Buffer.from('ftypavis'),
 
 function stripComments(text) { return text.replace(/\/\*[\s\S]*?\*\//g, '') }
 
-test('wallpaper CSS targets exactly the two allowed stage anchors', () => {
+test('wallpaper CSS paints the main conversation frame, inner stages, and the expanded right sidebar', () => {
   const css = stripComments(wallpaperCss(DEFAULT_CONFIG))
   assert.deepEqual(Array.from(STAGE_SELECTORS), ['[data-conversation-content]', '[data-sidebar-right-panel][data-sidebar-right-open]'])
-  assert.match(css, /\[data-conversation-content\]::before/)
-  assert.match(css, /\[data-sidebar-right-panel\]\[data-sidebar-right-open\]::before/)
+  assert.equal(CONVERSATION_BACKDROP_SELECTOR, '[data-dsh-center-col] div[data-phase]:has([data-conversation-content])')
+  assert.deepEqual(Array.from(WALLPAPER_PAINT_SELECTORS), [CONVERSATION_BACKDROP_SELECTOR, ...STAGE_SELECTORS])
+  assert.ok(css.includes(`${CONVERSATION_BACKDROP_SELECTOR} { position: relative; isolation: isolate; background-color: transparent; }`))
+  assert.ok(css.includes(`${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::before,\n${CONVERSATION_BACKDROP_SELECTOR} [data-conversation-content]::after { display: none; }`), 'main conversation paints only the outer backdrop, never both layers')
+  for (const selector of WALLPAPER_PAINT_SELECTORS) {
+    assert.ok(css.includes(`${selector}::before`), `${selector} needs its fill layer`)
+    assert.ok(css.includes(`${selector}::after`), `${selector} needs its main layer`)
+  }
   assert.doesNotMatch(css, /\[data-sidebar-right-panel\]::(?:before|after)/, 'collapsed panel is off-screen and must not paint a stage')
   assert.doesNotMatch(css, /\[data-sidebar-right-panel\]\s*\{[^}]*isolation/, 'do not create a stacking context while collapsed')
   for (const forbidden of ['body::before', 'body::after', '#root', '.sidebarCol', '.rightbarCol', '[data-sidebar-scrollport]', '[data-global-panel]', '[data-dsh-bottom-panel]', '.topStrip']) {
     assert.ok(!css.includes(forbidden), `${forbidden} must not be a wallpaper stage`)
   }
-  // No arbitrary third pseudo-element rule: every ::before/::after selector line names one of the two stages.
+  // No arbitrary pseudo-element rule: each paint layer names an approved backdrop or stage.
   const pseudoBlocks = css.split('@media')[0]
   for (const match of pseudoBlocks.matchAll(/([^{}]+)::(?:before|after)\s*(?=\{)/g)) {
-    assert.ok(match[1].includes('[data-conversation-content]') || match[1].includes('[data-sidebar-right-panel][data-sidebar-right-open]'), match[1].trim())
+    assert.ok(WALLPAPER_PAINT_SELECTORS.some(selector => match[1].includes(selector)), match[1].trim())
   }
-  assert.equal((css.match(/\[data-conversation-content\]::before/g) ?? []).length, 4, 'base + dark + reduced + forced selectors only')
+  assert.equal((css.match(/\[data-conversation-content\]::before/g) ?? []).length, 5, 'four paint layers for embedded use plus the main-frame suppression rule')
+  assert.equal((css.match(/\[data-dsh-center-col\] div\[data-phase\]:has\(\[data-conversation-content\]\)::before/g) ?? []).length, 4, 'the outer backdrop follows the same light, dark and fallback paths')
+})
+
+test('the right Sidebar carries one continuous frosted tint across its entire stage', () => {
+  const css = stripComments(wallpaperCss(DEFAULT_CONFIG))
+  const tint = 'linear-gradient(var(--mvt-glass-tint), var(--mvt-glass-tint))'
+  assert.ok(css.includes(`[data-sidebar-right-panel][data-sidebar-right-open]::after {\n  background-image: ${tint}, var(--mvt-wp-main-light);\n  background-size: 100% 100%, 100% 100%, contain;`))
+  assert.ok(css.includes(`body[data-ds-dark-theme] [data-sidebar-right-panel][data-sidebar-right-open]::after {\n  background-image: ${tint}, var(--mvt-wp-main-dark);`))
+  // The extra leading layer must not make a custom wallpaper's contained image
+  // stretch: tint, veil and the image together take the three declared sizes.
+  const custom = stripComments(wallpaperCss(
+    { ...DEFAULT_CONFIG, wallpaperLight: 'upload' },
+    { light: { available: true, version: '7' } },
+  ))
+  assert.ok(custom.includes('background-size: 100% 100%, 100% 100%, contain;'))
+  const customVars = wallpaperVariables({ ...DEFAULT_CONFIG, wallpaperLight: 'upload' }, { light: { available: true, version: '7' } })
+  assert.equal(customVars['--mvt-wp-main-light'], 'linear-gradient(rgba(247,245,253,.86),rgba(247,245,253,.86)),url("/dsh-theme-miravel/wallpaper?slot=light&v=7")', 'the custom veil and image remain two separate layers below the tint')
+  // Hidden stages keep no artwork, including the tint layer.
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-transparency'), css.indexOf('@media (forced-colors: active)'))
+  assert.ok(reduced.includes('[data-sidebar-right-panel][data-sidebar-right-open]::after'))
+  assert.match(reduced, /display: none/)
+  // The tint is on the opaque wallpaper stage, never a new root/body layer.
+  assert.match(css, /\[data-dsh-center-col\] div\[data-phase\]:has\(\[data-conversation-content\]\)::after/)
+  assert.ok(!css.includes('body::before') && !css.includes('body::after'))
 })
 
 test('custom composition uses contain main, cover blurred extension, 144px overscan and clip', () => {
@@ -133,9 +165,16 @@ test('config upload without an available file is missing → Aurora, not a broke
 
 test('stage CSS hides wallpaper for reduced transparency, more contrast and forced colors', () => {
   const css = wallpaperCss(DEFAULT_CONFIG)
-  assert.match(css, /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\) \{\n  \[data-conversation-content\]::before/)
-  assert.match(css, /display: none/)
-  assert.match(css, /@media \(forced-colors: active\)/)
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)'), css.indexOf('@media (forced-colors: active)'))
+  const forced = css.slice(css.indexOf('@media (forced-colors: active)'))
+  for (const mode of [reduced, forced]) {
+    for (const selector of WALLPAPER_PAINT_SELECTORS) {
+      assert.ok(mode.includes(`${selector}::before`), `${selector} fill must be hidden by the accessibility fallback`)
+      assert.ok(mode.includes(`${selector}::after`), `${selector} main layer must be hidden by the accessibility fallback`)
+    }
+    assert.match(mode, /display: none/)
+  }
+  assert.match(forced, /display: none; background-image: none;/)
 })
 
 test('local URL generator is fixed-slot and sanitises its cache-busting token', () => {

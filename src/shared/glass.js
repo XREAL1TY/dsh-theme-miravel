@@ -27,7 +27,10 @@ export const GLASS_PANELS = Object.freeze([
   '[data-changed-files]', // "Edited N files" card in the conversation
   '[data-presented-file]', // presented output/file cards in the conversation
   '[data-session-panel]', // right-hand environment / context session panel
-  'header[data-window-drag]', // conversation header / menu bar at the top
+  // Only the conversation toolbar has a wallpaper-painted backdrop. DSH's
+  // other window-drag headers (for example the Plugin Manager page bar) sit
+  // over the opaque canvas, where a light tint reads as a solid white slab.
+  '[data-dsh-center-col] header[data-window-drag]',
   'dialog.cm-display-dialog', // dsh-cost-meter's enlarged display editor opened from Settings
 ])
 
@@ -76,6 +79,15 @@ export const GLASS_SETTINGS_MATERIALS = Object.freeze({
 export const GLASS_TRANSPARENT_SECTIONS = Object.freeze([
   `${GLASS_SETTINGS_SCOPE} .cm-section`,
 ])
+
+/**
+ * DSH's dockkit tab host fills its box with --dsw-alias-bg-base. Inside the
+ * open right Sidebar that token is the glass tint, while the wallpaper stage
+ * also carries the tint once across the whole panel. Clear the pane's copy so
+ * the entire frosted panel stays continuous, including when its content uses
+ * a different width. Hidden/closed panels never match this selector.
+ */
+export const GLASS_RIGHT_SIDEBAR_PANE = '[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface] [data-dockkit-host="dock"] > [data-dockkit-pane]'
 
 export const GLASS_SURFACES = Object.freeze([
   '[data-composer-card]',
@@ -130,6 +142,11 @@ function glassAnchors() {
     '[data-composer-card] { --dsw-specific-input-major: var(--mvt-glass-tint); }',
     '[data-sidebar-right-panel][data-sidebar-right-open] { --dsw-alias-bg-base: var(--mvt-glass-tint); }',
     '[role="dialog"][aria-modal="true"] { --dsw-alias-bg-layer-2: var(--mvt-glass-tint); }',
+    '/* The right Sidebar tint is painted once by its wallpaper stage. */',
+    `${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: transparent; }`,
+    '/* DSH fades its composer seat into an opaque canvas. Over the wallpaper that',
+    '   reads as a bright rectangle behind the glass card. Keep only the card paint. */',
+    'html body [data-composer-seat] { background-image: none; }',
     '',
     '/* Settings keeps the dialog glass through its cards and compact controls.',
     '   These aliases build on the active Regular/Clear and light/dark tint, then',
@@ -187,6 +204,7 @@ function accessibleFallback() {
     '    backdrop-filter: none;',
     '    -webkit-backdrop-filter: none;',
     '  }',
+    `  ${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: var(--mvt-glass-solid); }`,
     '  [role="dialog"][aria-modal="true"] {',
     '    --dsw-alias-bg-layer-2: var(--mvt-glass-solid);',
     '    backdrop-filter: none;',
@@ -230,6 +248,7 @@ function accessibleFallback() {
       '    -webkit-backdrop-filter: none;',
       '  }',
     ]),
+    `  ${glassTarget(GLASS_RIGHT_SIDEBAR_PANE)} { background-color: var(--mvt-glass-solid); }`,
     ...GLASS_MENUS.map(selector => `  ${selector} { --dsw-menu-surface-fill: var(--mvt-glass-solid); --dsw-menu-backdrop-filter: none; }`),
     '}',
   ].join('\n')

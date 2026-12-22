@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { GLASS } from '../src/shared/palette.js'
-import { baseThemeCss, GLASS_FIELDS, GLASS_MENUS, GLASS_PANELS, GLASS_SETTINGS_MATERIALS, GLASS_SETTINGS_SCOPE, GLASS_SURFACES, GLASS_TRANSPARENT_SECTIONS, glassCss } from '../src/shared/glass.js'
+import { baseThemeCss, GLASS_FIELDS, GLASS_MENUS, GLASS_PANELS, GLASS_RIGHT_SIDEBAR_PANE, GLASS_SETTINGS_MATERIALS, GLASS_SETTINGS_SCOPE, GLASS_SURFACES, GLASS_TRANSPARENT_SECTIONS, glassCss } from '../src/shared/glass.js'
 import { DEFAULT_CONFIG } from '../src/shared/config.js'
 import { tokensFor } from '../src/shared/tokens.js'
 
@@ -66,14 +66,14 @@ test('backdrop-filter is supports-gated and paired with -webkit-', () => {
   assert.ok(!css.includes('!important'))
 })
 
-test('the requested cost, message, file, session, header and cost-editor panes have direct glass', () => {
+test('the requested cost, message, file, session, conversation-toolbar and cost-editor panes have direct glass', () => {
   assert.deepEqual([...GLASS_PANELS], [
     '[data-cm-sidebar-card]',
     '[data-message-bubble]',
     '[data-changed-files]',
     '[data-presented-file]',
     '[data-session-panel]',
-    'header[data-window-drag]',
+    '[data-dsh-center-col] header[data-window-drag]',
     'dialog.cm-display-dialog',
   ])
   const supports = css.slice(css.indexOf('@supports'))
@@ -90,6 +90,33 @@ test('the requested cost, message, file, session, header and cost-editor panes h
   // Rebind their local material variables so those fills cannot hide the pane.
   assert.match(bare, /html \[data-changed-files\] \{ --changes-fill: transparent; --changes-hover: color-mix\(/)
   assert.match(bare, /html \[data-presented-files-row\] \{ --deliverable-fill: var\(--mvt-glass-tint\); --deliverable-hover: color-mix\(/)
+})
+
+test('opaque-canvas pages keep their native header instead of receiving a near-white glass tint', () => {
+  const conversationHeader = '[data-dsh-center-col] header[data-window-drag]'
+  assert.ok(GLASS_PANELS.includes(conversationHeader))
+  assert.ok(GLASS_SURFACES.includes(conversationHeader))
+  assert.ok(!GLASS_PANELS.includes('header[data-window-drag]'), 'the generic header selector also matched the Plugin Manager page bar')
+  assert.ok(bare.includes(`html body ${conversationHeader} { background-color: var(--mvt-glass-tint); }`))
+  assert.ok(!bare.includes('html body header[data-window-drag] { background-color: var(--mvt-glass-tint); }'))
+})
+
+test('the right Sidebar paints its tint once, across the whole wallpaper stage', () => {
+  assert.equal(GLASS_RIGHT_SIDEBAR_PANE, '[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface] [data-dockkit-host="dock"] > [data-dockkit-pane]')
+  assert.ok(bare.includes(`html body ${GLASS_RIGHT_SIDEBAR_PANE} { background-color: transparent; }`))
+  assert.ok(!GLASS_SURFACES.includes(GLASS_RIGHT_SIDEBAR_PANE), 'clearing the pane fill does not add another backdrop filter')
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-transparency'), css.indexOf('@media (forced-colors: active)'))
+  const forced = css.slice(css.indexOf('@media (forced-colors: active)'))
+  for (const mode of [reduced, forced]) {
+    assert.ok(mode.includes(`  html body ${GLASS_RIGHT_SIDEBAR_PANE} { background-color: var(--mvt-glass-solid); }`), 'accessibility modes keep the right pane solid')
+  }
+})
+
+test('the composer seat no longer paints an opaque canvas rectangle over the wallpaper', () => {
+  const rule = 'html body [data-composer-seat] { background-image: none; }'
+  assert.ok(bare.includes(rule), 'the seat fill is cleared without changing the card layout or material')
+  assert.ok(bare.includes('[data-composer-card] { --dsw-specific-input-major: var(--mvt-glass-tint); }'), 'the card keeps its own glass')
+  assert.match(css, /--dsw-specific-input-major: var\(--mvt-glass-solid\)/)
 })
 
 test('cost-meter settings reveal the modal glass instead of repainting an opaque slab', () => {
