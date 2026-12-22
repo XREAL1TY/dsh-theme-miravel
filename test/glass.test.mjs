@@ -66,14 +66,14 @@ test('backdrop-filter is supports-gated and paired with -webkit-', () => {
   assert.ok(!css.includes('!important'))
 })
 
-test('the requested cost, message, file, session, header and cost-editor panes have direct glass', () => {
+test('the requested cost, message, file, session, conversation-toolbar and cost-editor panes have direct glass', () => {
   assert.deepEqual([...GLASS_PANELS], [
     '[data-cm-sidebar-card]',
     '[data-message-bubble]',
     '[data-changed-files]',
     '[data-presented-file]',
     '[data-session-panel]',
-    'header[data-window-drag]',
+    '[data-dsh-center-col] header[data-window-drag]',
     'dialog.cm-display-dialog',
   ])
   const supports = css.slice(css.indexOf('@supports'))
@@ -90,6 +90,15 @@ test('the requested cost, message, file, session, header and cost-editor panes h
   // Rebind their local material variables so those fills cannot hide the pane.
   assert.match(bare, /html \[data-changed-files\] \{ --changes-fill: transparent; --changes-hover: color-mix\(/)
   assert.match(bare, /html \[data-presented-files-row\] \{ --deliverable-fill: var\(--mvt-glass-tint\); --deliverable-hover: color-mix\(/)
+})
+
+test('opaque-canvas pages keep their native header instead of receiving a near-white glass tint', () => {
+  const conversationHeader = '[data-dsh-center-col] header[data-window-drag]'
+  assert.ok(GLASS_PANELS.includes(conversationHeader))
+  assert.ok(GLASS_SURFACES.includes(conversationHeader))
+  assert.ok(!GLASS_PANELS.includes('header[data-window-drag]'), 'the generic header selector also matched the Plugin Manager page bar')
+  assert.ok(bare.includes(`html body ${conversationHeader} { background-color: var(--mvt-glass-tint); }`))
+  assert.ok(!bare.includes('html body header[data-window-drag] { background-color: var(--mvt-glass-tint); }'))
 })
 
 test('cost-meter settings reveal the modal glass instead of repainting an opaque slab', () => {

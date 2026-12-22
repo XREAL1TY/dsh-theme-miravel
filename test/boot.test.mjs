@@ -34,13 +34,14 @@ function runBoot({ config = DEFAULT_CONFIG, availability, darkAttribute = true, 
   return { written, dataset, attrs, sandbox }
 }
 
-test('boot style contains only the two stage anchors and the solid canvas', () => {
+test('boot style contains the conversation backdrop, inner stages and the solid canvas', () => {
   const css = bootHeadCss(DEFAULT_CONFIG)
   assert.ok(css.startsWith('/* dsh-theme-miravel:boot */'))
   assert.match(css, /html \{ background-color: #F7F5FD; \}/)
   assert.match(css, /body\[data-ds-dark-theme\] \{ background-color: #070C18; \}/)
   assert.match(css, /\[data-conversation-content\]::before/)
   assert.match(css, /\[data-sidebar-right-panel\]\[data-sidebar-right-open\]::before/)
+  assert.match(css, /\[data-dsh-center-col\] div\[data-phase\]:has\(\[data-conversation-content\]\)::before/)
   assert.doesNotMatch(css, /\[data-sidebar-right-panel\]::before/, 'a collapsed right panel has no wallpaper stage')
   assert.ok(!css.includes('body::before'))
   assert.ok(!css.includes('body::after'))
