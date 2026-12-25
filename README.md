@@ -78,7 +78,7 @@ when the operating system asks for reduced transparency or increased contrast.
 
 ## Requirements and compatibility
 
-- DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`; version 0.1.1 is tested on DSH 0.3.0-rc.4.
+- DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`; version 0.1.2 is tested on DSH 0.3.0-rc.4.
 - Installation uses DSH's bundled plugin manager and the committed `client.js`; Node.js and
   pnpm are **not** required on the installing machine.
 - Building and testing from source need Node.js 24+ and pnpm 12.8.1, pinned in `package.json`.
@@ -116,7 +116,7 @@ manager consumes.
    `overrideTokens`.
 6. Open **Settings -> Miravel** to configure the theme. It is enabled by default.
 
-The latest release is v0.1.1. See the
+The latest release is v0.1.2. See the
 [releases page](https://github.com/XREAL1TY/dsh-theme-miravel/releases) for its notes and
 earlier releases.
 

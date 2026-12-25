@@ -272,8 +272,8 @@ node scripts/check-contrast.mjs
 node --test test/*.test.mjs     # Node 24: explicit glob, not a directory argument
 ```
 
-Latest local run: build 114,595 bytes; token check 264/264; contrast default hard gates all
-pass; **87 tests pass / 0 fail**. Test areas: full token inventory and
+Latest local run: build 116,982 bytes; token check 264/264; contrast default hard gates all
+pass; **93 tests pass / 0 fail**. Test areas: full token inventory and
 literals, alpha-composited contrast table + Aurora pools, glass values and boundaries, boot
 script JSON safety and fallbacks, wallpaper CSS and the real HTTP handler end-to-end, store
 optimism/debounce/rollback/readonly/uploads/downloads, actual React 19 SSR of the settings
